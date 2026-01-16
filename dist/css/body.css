@@ -1,0 +1,236 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background-color: #32174D;
+  margin: 0 auto;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: row;
+}
+body .container {
+  width: 50%;
+  border-radius: 20px;
+  box-shadow: 0 10px 20px #F2F3F4;
+  background-color: #FEFEFA;
+  display: flex;
+  flex-direction: column;
+  padding: 0.5rem 2rem;
+  max-height: 80vh;
+  min-height: 30vh;
+}
+body .container .title {
+  font-size: clamp(1rem, 2vw, 1.5rem);
+  color: #FFC40C;
+  line-height: 0.8;
+  margin: 1rem;
+}
+
+.input-place {
+  width: 100%;
+  position: relative;
+  margin-bottom: 0.5rem;
+}
+.input-place #task-input {
+  border: none;
+  color: #010B13;
+  background-color: #E5E4E2;
+  width: 100%;
+  padding: 0.5rem 2rem;
+  border-radius: 20px;
+  outline: none;
+  transition: 0.1s ease-in-out;
+}
+.input-place #task-input:focus {
+  outline: 2px solid #010B13;
+}
+.input-place #task-input::-moz-placeholder {
+  color: #ccc;
+  font-weight: 600;
+}
+.input-place #task-input::placeholder {
+  color: #ccc;
+  font-weight: 600;
+}
+.input-place .add-btn {
+  border: none;
+  padding: 0.5rem;
+  border-radius: 20px;
+  height: 100%;
+  width: 15%;
+  position: absolute;
+  right: 0;
+  background-color: #FFC40C;
+  cursor: pointer;
+  color: #FEFEFA;
+  transition: 0.2 ease-in-out;
+}
+.input-place .add-btn:hover {
+  background-color: #FFD700;
+  color: #010B13;
+}
+
+.task-list {
+  overflow-y: auto;
+  overflow-x: hidden;
+  max-height: 60vh;
+  padding-right: 10px;
+}
+.task-list::-webkit-scrollbar {
+  width: 6px;
+}
+.task-list::-webkit-scrollbar-thumb {
+  background-color: #FFC40C;
+  border-radius: 10px;
+}
+.task-list li {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  flex-wrap: nowrap;
+  /* keep main layout stable */
+  gap: 10px;
+  position: relative;
+  background-color: #F5F5F5;
+  border: 2px solid #FFC40C;
+  margin-bottom: 5px;
+  font-size: clamp(0.8rem, 1.5vw, 1.2rem);
+  transition: background 0.3s ease-in-out;
+}
+.task-list li.done {
+  background-color: #FFC40C;
+  color: #555;
+  border: #E5E4E2;
+  box-shadow: 0px 0px 2px #010B13;
+  justify-content: flex-start;
+}
+.task-list li.done span {
+  text-decoration: line-through;
+}
+.task-list li.done .btn-section {
+  opacity: 0;
+}
+.task-list li.fade-out {
+  opacity: 0;
+  transform: translateX(30px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.task-list li .wrapper {
+  display: flex;
+  align-items: center;
+  margin-right: 0;
+}
+.task-list li .check-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  padding: 0.5rem;
+}
+.task-list li .check-container.hide {
+  display: none;
+}
+.task-list li .check-container .check-btn {
+  -webkit-appearance: none;
+     -moz-appearance: none;
+          appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  outline: none;
+  transition: 0.2s ease-in-out;
+  border: 2px solid #FFC40C;
+}
+.task-list li .check-container .check-btn:checked {
+  -webkit-appearance: none;
+     -moz-appearance: none;
+          appearance: none;
+}
+.task-list li .check-container .check-btn:checked ~ .check-mark {
+  color: green;
+  transform: scale(1.8);
+}
+.task-list li .check-container .check-mark {
+  position: absolute;
+  left: 9px;
+  font-size: 1rem;
+  transition: 0.2s ease-in-out;
+}
+.task-list li span {
+  font-weight: 600;
+  padding: 0.5rem;
+  padding: 0.5rem;
+  list-style: none;
+  word-wrap: break-word;
+  overflow-wrap: break-all;
+  white-space: normal;
+  min-width: 70%;
+  flex: 1;
+  justify-items: flex-start;
+}
+.task-list li .btn-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-right: 10px;
+  gap: 10px;
+}
+.task-list li .btn-section .trash-btn,
+.task-list li .btn-section .edit-btn {
+  color: #010B13;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transition: 0.3s ease-in;
+}
+.task-list li .btn-section .trash-btn:hover,
+.task-list li .btn-section .edit-btn:hover {
+  background-color: #E5E4E2;
+}
+.task-list li .input-edit {
+  padding: 0.5rem;
+  flex: 1;
+  border: none;
+  outline: none;
+  padding: 10px;
+  border-radius: 40px;
+  color: #010B13;
+}
+.task-list li .enter-btn {
+  outline: none;
+  border: none;
+  padding: 0.5rem;
+  border-radius: 20px;
+  height: 100%;
+  width: 15%;
+  position: absolute;
+  right: 0;
+  background-color: #FFC40C;
+  cursor: pointer;
+  color: #FEFEFA;
+  transition: 0.2 ease-in-out;
+  background-color: #FFC40C;
+}
+.task-list li .enter-btn:hover {
+  background-color: #FFD700;
+  color: #010B13;
+}
+
+@media (max-width: 830px) {
+  body .container {
+    width: 70%;
+  }
+}
+@media (max-width: 560px) {
+  body .container {
+    width: 95%;
+  }
+}/*# sourceMappingURL=body.css.map */

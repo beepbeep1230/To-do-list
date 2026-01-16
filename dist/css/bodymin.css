@@ -1,0 +1,180 @@
+@charset "UTF-8";
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background-color: #32174D;
+  margin: 0 auto;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: row;
+}
+body .container {
+  width: 50%;
+  border-radius: 20px;
+  box-shadow: 0 10px 20px #F2F3F4;
+  background-color: #FEFEFA;
+  display: flex;
+  flex-direction: column;
+  padding: 0.5rem 2rem;
+  max-height: 80vh;
+  min-height: 30vh;
+}
+body .container .title {
+  font-size: clamp(1rem, 2vw, 1.5rem);
+  color: #FFC40C;
+  line-height: 0.8;
+  margin: 1rem;
+}
+
+.input-place {
+  width: 100%;
+  position: relative;
+  margin-bottom: 0.5rem;
+}
+.input-place #task-input {
+  border: none;
+  color: #010B13;
+  background-color: #E5E4E2;
+  width: 100%;
+  padding: 0.5rem 2rem;
+  border-radius: 20px;
+  outline: none;
+  transition: 0.1s ease-in-out;
+}
+.input-place #task-input:focus {
+  outline: 2px solid #010B13;
+}
+.input-place #task-input::placeholder {
+  color: #ccc;
+  font-weight: 600;
+}
+.input-place .add-btn {
+  border: none;
+  padding: 0.5rem;
+  border-radius: 20px;
+  height: 100%;
+  width: 15%;
+  position: absolute;
+  right: 0;
+  background-color: #FFC40C;
+  cursor: pointer;
+  color: #FEFEFA;
+  transition: 0.2 ease-in-out;
+}
+.input-place .add-btn:hover {
+  background-color: #FFD700;
+  color: #010B13;
+}
+
+.task-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  position: relative;
+  background-color: #F5F5F5;
+  border: 2px solid #FFC40C;
+  margin-bottom: 5px;
+  font-size: clamp(0.8rem, 1.5vw, 1.2rem);
+  transition: background 0.3s ease-in-out;
+}
+.task-list li.done {
+  background-color: #FFC40C;
+  color: #555;
+  border: #E5E4E2;
+  box-shadow: 0px 0px 2px #010B13;
+}
+.task-list li.done span {
+  text-decoration: line-through;
+}
+.task-list li.done .btn-section {
+  display: none;
+}
+.task-list li.fade-out {
+  opacity: 0;
+  transform: translateX(30px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.task-list li .check-container .check-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid #FFC40C;
+  border-radius: 4px;
+  display: inline-block;
+  position: relative;
+  cursor: pointer;
+  background-color: #FEFEFA;
+  outline: none;
+  transition: 0.2s ease-in-out;
+}
+.task-list li span {
+  font-weight: 600;
+  padding: 0.5rem;
+  flex: 1;
+  padding: 0.5rem;
+  list-style: none;
+  word-wrap: break-word;
+  /* 🔹 breaks long words */
+  overflow-wrap: break-word;
+  /* 🔹 ensures wrapping for all browsers */
+  white-space: normal;
+}
+.task-list li .trash-btn,
+.task-list li .edit-btn {
+  color: #010B13;
+  margin-right: 10px;
+  padding: 10px;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  transition: 0.3s ease-in;
+}
+.task-list li .trash-btn:hover,
+.task-list li .edit-btn:hover {
+  background-color: #E5E4E2;
+}
+.task-list li .input-edit {
+  padding: 0.5rem;
+  flex: 1;
+  border: none;
+  outline: none;
+  padding: 10px;
+  border-radius: 40px;
+  color: #010B13;
+}
+.task-list li .enter-btn {
+  outline: none;
+  border: none;
+  padding: 0.5rem;
+  border-radius: 20px;
+  height: 100%;
+  width: 15%;
+  position: absolute;
+  right: 0;
+  background-color: #FFC40C;
+  cursor: pointer;
+  color: #FEFEFA;
+  transition: 0.2 ease-in-out;
+  border-radius: 50%;
+  background-color: #FFC40C;
+}
+.task-list li .enter-btn:hover {
+  background-color: #FFD700;
+  color: #010B13;
+}
+
+@media (max-width: 700px) {
+  body .container {
+    width: 70%;
+  }
+}/*# sourceMappingURL=bodymin.css.map */
